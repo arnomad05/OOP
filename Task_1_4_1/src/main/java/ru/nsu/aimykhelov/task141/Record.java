@@ -25,9 +25,12 @@ public final class Record {
      * @throws IllegalArgumentException если номер семестра меньше 1
      */
     public Record(String discipline, AssessmentType assessmentType, Grade grade, int semester) {
-        this.discipline = Objects.requireNonNull(discipline, "discipline must not be null");
-        this.assessmentType = Objects.requireNonNull(assessmentType, "assessmentType must not be null");
-        this.grade = Objects.requireNonNull(grade, "grade must not be null");
+        this.discipline = Objects.requireNonNull(discipline,
+                "discipline must not be null");
+        this.assessmentType = Objects.requireNonNull(assessmentType,
+                "assessmentType must not be null");
+        this.grade = Objects.requireNonNull(grade,
+                "grade must not be null");
         if (semester < 1) {
             throw new IllegalArgumentException("semester must be >= 1");
         }

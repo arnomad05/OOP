@@ -3,8 +3,8 @@ package ru.nsu.aimykhelov.task141;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.jupiter.api.Test;
 import java.util.List;
+import org.junit.jupiter.api.Test;
 
 /**
  * Тесты базовых операций {@link RecordBook}: конструктор, сеттеры,
@@ -62,10 +62,14 @@ class RecordBookBasicTest {
     @Test
     void getRecordsIsUnmodifiable() {
         RecordBook book = new RecordBook(StudyForm.BUDGET, 1);
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
         List<Record> copy = book.getRecords();
         assertEquals(1, copy.size());
         assertThrows(UnsupportedOperationException.class,
-                () -> copy.add(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 1)));
+                () -> copy.add(new Record("Phys",
+                        AssessmentType.EXAM,
+                        Grade.GOOD, 1)));
     }
 }

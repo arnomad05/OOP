@@ -29,7 +29,9 @@ class RecordBookScholarshipTest {
     @Test
     void firstSemester() {
         book = new RecordBook(StudyForm.BUDGET, 1);
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
         assertFalse(book.canGetIncreasedScholarship());
     }
 
@@ -39,7 +41,9 @@ class RecordBookScholarshipTest {
      */
     @Test
     void noRecordsPreviousSemester() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
         assertFalse(book.canGetIncreasedScholarship());
     }
 
@@ -49,9 +53,15 @@ class RecordBookScholarshipTest {
      */
     @Test
     void allGoodAndExcellent() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 2));
-        book.addRecord(new Record("Chem", AssessmentType.DIFFERENTIATED_CREDIT, Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.EXCELLENT, 2));
         assertTrue(book.canGetIncreasedScholarship());
     }
 
@@ -61,8 +71,12 @@ class RecordBookScholarshipTest {
      */
     @Test
     void hasSatisfactoryPreviousSemester() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.SATISFACTORY, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 2));
         assertFalse(book.canGetIncreasedScholarship());
     }
 
@@ -72,7 +86,9 @@ class RecordBookScholarshipTest {
      */
     @Test
     void hasFailPreviousSemester() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.FAIL, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.FAIL, 2));
         assertFalse(book.canGetIncreasedScholarship());
     }
 
@@ -82,9 +98,15 @@ class RecordBookScholarshipTest {
      */
     @Test
     void satisfactoryInOlderSemester() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.GOOD, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.GOOD, 2));
         assertTrue(book.canGetIncreasedScholarship());
     }
 
@@ -94,8 +116,12 @@ class RecordBookScholarshipTest {
      */
     @Test
     void currentSemesterGradesIgnored() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.SATISFACTORY, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 3));
         assertTrue(book.canGetIncreasedScholarship());
     }
 }

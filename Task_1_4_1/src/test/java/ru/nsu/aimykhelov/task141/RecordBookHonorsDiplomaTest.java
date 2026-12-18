@@ -36,9 +36,15 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void allExcellent() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Chem", AssessmentType.DIFFERENTIATED_CREDIT, Grade.EXCELLENT, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.EXCELLENT, 3));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertTrue(book.canGetHonorsDiploma());
     }
@@ -49,10 +55,18 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void exactly75Percent() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.EXCELLENT, 3));
-        book.addRecord(new Record("Hist", AssessmentType.EXAM, Grade.GOOD, 4));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 3));
+        book.addRecord(new Record("Hist",
+                AssessmentType.EXAM,
+                Grade.GOOD, 4));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertTrue(book.canGetHonorsDiploma());
     }
@@ -63,10 +77,18 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void lessThan75Percent() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.GOOD, 3));
-        book.addRecord(new Record("Hist", AssessmentType.EXAM, Grade.GOOD, 4));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.GOOD, 3));
+        book.addRecord(new Record("Hist",
+                AssessmentType.EXAM,
+                Grade.GOOD, 4));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertFalse(book.canGetHonorsDiploma());
     }
@@ -77,10 +99,18 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void hasSatisfactory() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.DIFFERENTIATED_CREDIT, Grade.SATISFACTORY, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.EXCELLENT, 3));
-        book.addRecord(new Record("Hist", AssessmentType.EXAM, Grade.EXCELLENT, 4));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.SATISFACTORY, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 3));
+        book.addRecord(new Record("Hist",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 4));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertFalse(book.canGetHonorsDiploma());
     }
@@ -91,8 +121,12 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void hasFail() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.FAIL, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.FAIL, 2));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertFalse(book.canGetHonorsDiploma());
     }
@@ -103,8 +137,12 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void qualificationNotSet() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
         assertFalse(book.canGetHonorsDiploma());
     }
 
@@ -114,8 +152,12 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void qualificationGood() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
         book.setQualificationWorkGrade(Grade.GOOD);
         assertFalse(book.canGetHonorsDiploma());
     }
@@ -127,8 +169,12 @@ class RecordBookHonorsDiplomaTest {
      */
     @Test
     void forecastBeforeCompletion() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.EXCELLENT, 2));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 2));
         book.setQualificationWorkGrade(Grade.EXCELLENT);
         assertTrue(book.canGetHonorsDiploma());
     }

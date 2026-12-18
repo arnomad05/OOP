@@ -33,7 +33,9 @@ class RecordBookAverageGradeTest {
      */
     @Test
     void singleGrade() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.GOOD, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.GOOD, 1));
         assertEquals(4.0, book.calculateAverageGrade(), 1e-9);
     }
 
@@ -42,9 +44,15 @@ class RecordBookAverageGradeTest {
      */
     @Test
     void severalGrades() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 1));
-        book.addRecord(new Record("Hist", AssessmentType.DIFFERENTIATED_CREDIT, Grade.SATISFACTORY, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 1));
+        book.addRecord(new Record("Hist",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.SATISFACTORY, 1));
         assertEquals(4.0, book.calculateAverageGrade(), 1e-9);
     }
 
@@ -54,8 +62,12 @@ class RecordBookAverageGradeTest {
      */
     @Test
     void withFail() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.EXCELLENT, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.FAIL, 1));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.FAIL, 1));
         assertEquals(3.5, book.calculateAverageGrade(), 1e-9);
     }
 }

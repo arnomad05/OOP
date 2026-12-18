@@ -49,9 +49,15 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void goodExamsLastTwoSessions() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.EXCELLENT, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.EXCELLENT, 3));
         assertTrue(book.canTransferToBudget());
     }
 
@@ -61,8 +67,12 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryExamInLatest() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.GOOD, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.SATISFACTORY, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.GOOD, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 3));
         assertFalse(book.canTransferToBudget());
     }
 
@@ -72,8 +82,12 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryExamInSecondLatest() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 2));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 2));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 3));
         assertFalse(book.canTransferToBudget());
     }
 
@@ -83,9 +97,15 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryExamInOldSession() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 1));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 2));
-        book.addRecord(new Record("Chem", AssessmentType.EXAM, Grade.GOOD, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 1));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 2));
+        book.addRecord(new Record("Chem",
+                AssessmentType.EXAM,
+                Grade.GOOD, 3));
         assertTrue(book.canTransferToBudget());
     }
 
@@ -95,7 +115,9 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryCreditAllowed() {
-        book.addRecord(new Record("Math", AssessmentType.DIFFERENTIATED_CREDIT, Grade.SATISFACTORY, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.SATISFACTORY, 3));
         assertTrue(book.canTransferToBudget());
     }
 
@@ -105,8 +127,12 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryCreditAndGoodExam() {
-        book.addRecord(new Record("Math", AssessmentType.DIFFERENTIATED_CREDIT, Grade.SATISFACTORY, 3));
-        book.addRecord(new Record("Phys", AssessmentType.EXAM, Grade.GOOD, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.SATISFACTORY, 3));
+        book.addRecord(new Record("Phys",
+                AssessmentType.EXAM,
+                Grade.GOOD, 3));
         assertTrue(book.canTransferToBudget());
     }
 
@@ -116,8 +142,12 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void satisfactoryExamAndGoodCredit() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 3));
-        book.addRecord(new Record("Phys", AssessmentType.DIFFERENTIATED_CREDIT, Grade.GOOD, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM, Grade.SATISFACTORY,
+                3));
+        book.addRecord(new Record("Phys",
+                AssessmentType.DIFFERENTIATED_CREDIT,
+                Grade.GOOD, 3));
         assertFalse(book.canTransferToBudget());
     }
 
@@ -127,7 +157,9 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void transferSuccess() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.GOOD, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.GOOD, 3));
         assertTrue(book.transferToBudget());
         assertEquals(StudyForm.BUDGET, book.getStudyForm());
     }
@@ -138,7 +170,9 @@ class RecordBookBudgetTransferTest {
      */
     @Test
     void transferFailure() {
-        book.addRecord(new Record("Math", AssessmentType.EXAM, Grade.SATISFACTORY, 3));
+        book.addRecord(new Record("Math",
+                AssessmentType.EXAM,
+                Grade.SATISFACTORY, 3));
         assertFalse(book.transferToBudget());
         assertEquals(StudyForm.PAID, book.getStudyForm());
     }
