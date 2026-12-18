@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"ru.nsu.aimykhelov.task141","l":"AssessmentType"},{"p":"ru.nsu.aimykhelov.task141","l":"Grade"},{"p":"ru.nsu.aimykhelov.task141","l":"Record"},{"p":"ru.nsu.aimykhelov.task141","l":"RecordBook"},{"p":"ru.nsu.aimykhelov.task141","l":"StudyForm"}];updateSearchResults();
