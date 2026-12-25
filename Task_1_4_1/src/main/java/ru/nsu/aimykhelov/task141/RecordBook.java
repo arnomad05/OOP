@@ -1,8 +1,10 @@
 package ru.nsu.aimykhelov.task141;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * Электронная зачётная книжка студента ФИТ.
@@ -109,14 +111,10 @@ public class RecordBook {
      * @return текущий средний балл
      */
     public double calculateAverageGrade() {
-        if (records.isEmpty()) {
-            return 0.0;
-        }
-        int sum = 0;
-        for (Record record : records) {
-            sum += record.getGrade().getValue();
-        }
-        return (double) sum / records.size();
+        return records.stream()
+                .mapToInt(record -> record.getGrade().getValue())
+                .average()
+                .orElse(0.0);
     }
 
     /**
@@ -132,27 +130,16 @@ public class RecordBook {
         if (studyForm != StudyForm.PAID) {
             return false;
         }
-        int latest = 0;
-        int secondLatest = 0;
-        for (Record record : records) {
-            int s = record.getSemester();
-            if (s > latest) {
-                secondLatest = latest;
-                latest = s;
-            } else if (s > secondLatest && s != latest) {
-                secondLatest = s;
-            }
-        }
-        for (Record record : records) {
-            int s = record.getSemester();
-            boolean inLastTwo = (s == latest) || (s == secondLatest);
-            if (inLastTwo
-                    && record.getAssessmentType() == AssessmentType.EXAM
-                    && record.getGrade() == Grade.SATISFACTORY) {
-                return false;
-            }
-        }
-        return true;
+        List<Integer> lastTwoSemesters = records.stream()
+                .map(Record::getSemester)
+                .distinct()
+                .sorted(Comparator.reverseOrder())
+                .limit(2)
+                .collect(Collectors.toList());
+        return records.stream()
+                .filter(record -> lastTwoSemesters.contains(record.getSemester()))
+                .noneMatch(record -> record.getAssessmentType() == AssessmentType.EXAM
+                        && record.getGrade() == Grade.SATISFACTORY);
     }
 
     /**
@@ -183,16 +170,15 @@ public class RecordBook {
         if (records.isEmpty()) {
             return false;
         }
-        int excellentCount = 0;
-        for (Record record : records) {
-            Grade g = record.getGrade();
-            if (g == Grade.SATISFACTORY || g == Grade.FAIL) {
-                return false;
-            }
-            if (g == Grade.EXCELLENT) {
-                excellentCount++;
-            }
+        boolean hasBadGrade = records.stream()
+                .anyMatch(record -> record.getGrade() == Grade.SATISFACTORY
+                        || record.getGrade() == Grade.FAIL);
+        if (hasBadGrade) {
+            return false;
         }
+        long excellentCount = records.stream()
+                .filter(record -> record.getGrade() == Grade.EXCELLENT)
+                .count();
         double excellentShare = (double) excellentCount / records.size();
         if (excellentShare < 0.75) {
             return false;
@@ -213,17 +199,15 @@ public class RecordBook {
         if (previousSemester < 1) {
             return false;
         }
-        boolean hasRecords = false;
-        for (Record record : records) {
-            if (record.getSemester() == previousSemester) {
-                hasRecords = true;
-                Grade g = record.getGrade();
-                if (g == Grade.SATISFACTORY || g == Grade.FAIL) {
-                    return false;
-                }
-            }
+        List<Record> previousSemesterRecords = records.stream()
+                .filter(record -> record.getSemester() == previousSemester)
+                .collect(Collectors.toList());
+        if (previousSemesterRecords.isEmpty()) {
+            return false;
         }
-        return hasRecords;
+        return previousSemesterRecords.stream()
+                .noneMatch(record -> record.getGrade() == Grade.SATISFACTORY
+                        || record.getGrade() == Grade.FAIL);
     }
 
     /**
