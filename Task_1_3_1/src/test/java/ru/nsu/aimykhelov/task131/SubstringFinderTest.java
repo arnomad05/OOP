@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -177,21 +178,24 @@ class SubstringFinderTest {
     }
 
     /**
-     * Проверяет поиск на большом файле, генерируемом в процессе тестирования.
-     * Файл создаётся во временном каталоге и не добавляется в систему контроля версий.
+     * Проверяет поиск на большом файле, генерируемом потоково.
+     * Размер можно увеличить через {@code -Dlarge.file.size=<байты>}.
      *
      * @throws IOException если возникла ошибка ввода-вывода
      */
     @Test
     void findsInLargeGeneratedFile() throws IOException {
-        int repetitions = 1_000_000;
-        StringBuilder sb = new StringBuilder(repetitions * 4);
-        for (int i = 0; i < repetitions; i++) {
-            sb.append("abca");
-        }
-        String fileName = createFile(sb.toString());
+        long targetSize = Long.getLong("large.file.size", 100L * 1024 * 1024);
+        int repetitions = (int) (targetSize / 4);
+        Path file = tempDir.resolve("large.txt");
 
-        List<Integer> result = SubstringFinder.find(fileName, "bca");
+        try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            for (int i = 0; i < repetitions; i++) {
+                writer.write("abca");
+            }
+        }
+
+        List<Integer> result = SubstringFinder.find(file.toString(), "bca");
 
         assertEquals(repetitions, result.size());
         assertEquals(1, result.get(0));
