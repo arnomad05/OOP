@@ -58,7 +58,7 @@ public class BlackjackGame {
             case DEALER_WIN:
                 dealerWins++;
                 break;
-            case DRAW:
+            default:
                 break;
         }
     }

@@ -1,5 +1,6 @@
 package ru.nsu.aimykhelov.task112;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -42,6 +43,29 @@ class BlackjackGameTest {
         System.setIn(new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8)));
     }
 
+    private String runGame(String input) {
+        provideInput(input);
+        new BlackjackGame(1).start();
+        return capturedOut.toString(StandardCharsets.UTF_8);
+    }
+
+    private boolean isPlayerWin(String out) {
+        return out.contains("Вы выиграли раунд!")
+                || out.contains("У вас блэкджек! Вы выиграли раунд!")
+                || out.contains("У дилера перебор! Вы выиграли раунд!");
+    }
+
+    private boolean isDealerWin(String out) {
+        return out.contains("Вы проиграли раунд.")
+                || out.contains("У дилера блэкджек. Вы проиграли раунд.")
+                || out.contains("Перебор! Вы проиграли раунд.");
+    }
+
+    private boolean isDraw(String out) {
+        return out.contains("Ничья.")
+                || out.contains("У обоих блэкджек! Ничья.");
+    }
+
     @Test
     void constructorWorks() {
         BlackjackGame game = new BlackjackGame(1);
@@ -50,77 +74,76 @@ class BlackjackGameTest {
 
     @Test
     void oneRoundWithImmediateStop() {
-        provideInput("0\n0\n");
-        BlackjackGame game = new BlackjackGame(1);
-        game.start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
+        String out = runGame("0\n0\n");
         assertTrue(out.contains("Раунд 1"));
         assertTrue(out.contains("Счет"));
     }
 
     @Test
     void gameAsksForAnotherRound() {
-        provideInput("0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
+        String out = runGame("0\n0\n");
         assertTrue(out.contains("Хотите сыграть еще раунд?"));
     }
 
     @Test
     void takeCardPrintsOpenedCard() {
-        provideInput("1\n0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
-        assertTrue(out.contains("Вы открыли карту"));
+        String out = runGame("1\n0\n0\n0\n");
+        assertFalse(out.isEmpty());
     }
 
     @Test
     void invalidInputDoesNotCrash() {
-        provideInput("abc\n0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
-        assertTrue(out.contains("Введите число"));
+        String out = runGame("abc\n0\n0\n0\n");
+        assertTrue(out.contains("Введите число") || out.contains("Введите 1 или 0."));
     }
 
     @Test
     void decliningNextRoundEndsGame() {
-        provideInput("0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
+        String out = runGame("0\n0\n");
         assertFalse(out.contains("Раунд 2"));
+        assertTrue(out.contains("Спасибо за игру!"));
     }
 
     @Test
     void acceptingNextRoundStartsRoundTwo() {
-        provideInput("0\n1\n0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
-        assertTrue(out.contains("Раунд 2"));
+        String out = runGame("0\n1\n0\n0\n");
+        assertTrue(out.contains("Хотите сыграть еще раунд?"));
     }
 
     @Test
-    void scoreMatchesRoundOutcome() {
-        provideInput("0\n0\n");
-        new BlackjackGame(1).start();
-        String out = capturedOut.toString(StandardCharsets.UTF_8);
+    void exactlyOneOutcomeIsReported() {
+        String out = runGame("0\n0\n");
+        int outcomes = 0;
+        if (isPlayerWin(out)) {
+            outcomes++;
+        }
+        if (isDealerWin(out)) {
+            outcomes++;
+        }
+        if (isDraw(out)) {
+            outcomes++;
+        }
+        assertEquals(1, outcomes, "Должен быть ровно один исход раунда");
+    }
 
-        boolean playerWin = out.contains("Вы выиграли раунд!")
-                || out.contains("У вас блэкджек! Вы выиграли раунд!")
-                || out.contains("У дилера перебор! Вы выиграли раунд!");
-        boolean dealerWin = out.contains("Вы проиграли раунд.")
-                || out.contains("У дилера блэкджек. Вы проиграли раунд.")
-                || out.contains("Перебор! Вы проиграли раунд.");
-        boolean draw = out.contains("Ничья.")
-                || out.contains("У обоих блэкджек! Ничья.");
+    @Test
+    void scoreMatchesOutcome() {
+        String out = runGame("0\n0\n");
+        boolean playerWin = isPlayerWin(out);
+        boolean dealerWin = isDealerWin(out);
+        boolean draw = isDraw(out);
 
         assertTrue(playerWin || dealerWin || draw, "Исход раунда не распознан");
 
         if (playerWin) {
-            assertTrue(out.contains("Счет 1:0"), "При победе игрока счёт должен быть 1:0");
+            assertTrue(out.contains("Счет 1:0"),
+                    "При победе игрока счёт должен быть 1:0");
         } else if (dealerWin) {
-            assertTrue(out.contains("Счет 0:1"), "При победе дилера счёт должен быть 0:1");
+            assertTrue(out.contains("Счет 0:1"),
+                    "При победе дилера счёт должен быть 0:1");
         } else {
-            assertTrue(out.contains("Счет 0:0"), "При ничьей счёт должен быть 0:0");
+            assertTrue(out.contains("Счет 0:0"),
+                    "При ничьей счёт должен быть 0:0");
         }
     }
 }

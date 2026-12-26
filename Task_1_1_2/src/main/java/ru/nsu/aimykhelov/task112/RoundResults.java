@@ -1,7 +1,7 @@
 package ru.nsu.aimykhelov.task112;
 
 /**
-   Результаты раундов
+ * Результат одного раунда игры.
  */
 
 public enum RoundResults {
