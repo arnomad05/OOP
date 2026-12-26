@@ -97,4 +97,30 @@ class BlackjackGameTest {
         String out = capturedOut.toString(StandardCharsets.UTF_8);
         assertTrue(out.contains("Раунд 2"));
     }
+
+    @Test
+    void scoreMatchesRoundOutcome() {
+        provideInput("0\n0\n");
+        new BlackjackGame(1).start();
+        String out = capturedOut.toString(StandardCharsets.UTF_8);
+
+        boolean playerWin = out.contains("Вы выиграли раунд!")
+                || out.contains("У вас блэкджек! Вы выиграли раунд!")
+                || out.contains("У дилера перебор! Вы выиграли раунд!");
+        boolean dealerWin = out.contains("Вы проиграли раунд.")
+                || out.contains("У дилера блэкджек. Вы проиграли раунд.")
+                || out.contains("Перебор! Вы проиграли раунд.");
+        boolean draw = out.contains("Ничья.")
+                || out.contains("У обоих блэкджек! Ничья.");
+
+        assertTrue(playerWin || dealerWin || draw, "Исход раунда не распознан");
+
+        if (playerWin) {
+            assertTrue(out.contains("Счет 1:0"), "При победе игрока счёт должен быть 1:0");
+        } else if (dealerWin) {
+            assertTrue(out.contains("Счет 0:1"), "При победе дилера счёт должен быть 0:1");
+        } else {
+            assertTrue(out.contains("Счет 0:0"), "При ничьей счёт должен быть 0:0");
+        }
+    }
 }

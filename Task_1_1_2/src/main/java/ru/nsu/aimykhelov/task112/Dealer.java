@@ -23,14 +23,10 @@ public class Dealer extends Participant {
      * @return строковое представление руки со скрытой картой
      */
     public String describeWithHidden() {
-        StringBuilder sb = new StringBuilder("[<закрытая карта>, ");
-        List<Card> cards = hand.getCards();
-        for (int i = 1; i < cards.size(); i++) {
-            Card c = cards.get(i);
-            sb.append(c.toString()).append(" (").append(c.getBaseValue()).append(")");
-            if (i < cards.size() - 1) {
-                sb.append(", ");
-            }
+        StringBuilder sb = new StringBuilder("[<закрытая карта>");
+        for (int i = 1; i < hand.size(); i++) {
+            Card c = hand.getCard(i);
+            sb.append(", ").append(c.toString()).append(" (").append(c.getBaseValue()).append(")");
         }
         sb.append("]");
         return sb.toString();

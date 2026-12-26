@@ -25,7 +25,7 @@ class ParticipantTest {
         Card c = new Card(Suit.SPADES, Rank.TEN);
         p.takeCard(c);
         assertEquals(1, p.getHand().size());
-        assertSame(c, p.getHand().getCards().get(0));
+        assertSame(c, p.getHand().getFirstCard());
     }
 
     @Test

@@ -22,11 +22,11 @@ class HandTest {
     }
 
     @Test
-    void getCardsReturnsSameInstance() {
+    void getCardsViewReturnsSameInstance() {
         Hand hand = new Hand();
         Card card = new Card(Suit.HEARTS, Rank.ACE);
         hand.add(card);
-        List<Card> cards = hand.getCards();
+        List<Card> cards = hand.getCardsView();
         assertEquals(1, cards.size());
         assertSame(card, cards.get(0));
     }

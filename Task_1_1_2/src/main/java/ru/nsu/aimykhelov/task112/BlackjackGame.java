@@ -32,7 +32,8 @@ public class BlackjackGame {
         while (true) {
             System.out.println();
             System.out.println("Раунд " + round);
-            playRound();
+            RoundResults result = playRound();
+            updateScore(result);
             System.out.printf("Счет %d:%d в вашу пользу.%n", playerWins, dealerWins);
 
             System.out.println("Хотите сыграть еще раунд? (1 - да, 0 - нет)");
@@ -45,10 +46,28 @@ public class BlackjackGame {
     }
 
     /**
+     * Обновляет счёт по результату раунда.
+     *
+     * @param result результат раунда
+     */
+    private void updateScore(RoundResults result) {
+        switch (result) {
+            case PLAYER_WIN:
+                playerWins++;
+                break;
+            case DEALER_WIN:
+                dealerWins++;
+                break;
+            case DRAW:
+                break;
+        }
+    }
+
+    /**
      * Проводит один раунд: раздачу, ход игрока, ход дилера
      * и определение победителя.
      */
-    private void playRound() {
+    private RoundResults playRound() {
         player.resetHand();
         dealer.resetHand();
 
@@ -69,22 +88,21 @@ public class BlackjackGame {
             System.out.println("Карты дилера: " + dealer.getHand().describe());
             if (playerBlackJack && dealerBlackJack) {
                 System.out.println("У обоих блэкджек! Ничья.");
+                return RoundResults.DRAW;
             } else if (playerBlackJack) {
-                playerWins++;
                 System.out.println("У вас блэкджек! Вы выиграли раунд!");
+                return RoundResults.PLAYER_WIN;
             } else {
-                dealerWins++;
                 System.out.println("У дилера блэкджек. Вы проиграли раунд.");
+                return RoundResults.DEALER_WIN;
             }
-            return;
         }
 
         playerTurn();
         if (player.getHand().isBust()) {
             printPlayerHand();
-            dealerWins++;
             System.out.println("Перебор! Вы проиграли раунд.");
-            return;
+            return RoundResults.DEALER_WIN;
         }
 
         dealerTurn();
@@ -93,16 +111,17 @@ public class BlackjackGame {
         int dv = dealer.getHand().getValue();
 
         if (dealer.getHand().isBust()) {
-            playerWins++;
             System.out.println("У дилера перебор! Вы выиграли раунд!");
+            return RoundResults.PLAYER_WIN;
         } else if (pv > dv) {
-            playerWins++;
             System.out.println("Вы выиграли раунд!");
+            return RoundResults.PLAYER_WIN;
         } else if (pv < dv) {
-            dealerWins++;
             System.out.println("Вы проиграли раунд.");
+            return RoundResults.DEALER_WIN;
         } else {
             System.out.println("Ничья.");
+            return RoundResults.DRAW;
         }
     }
 
@@ -143,7 +162,7 @@ public class BlackjackGame {
         System.out.println("Ход дилера");
         System.out.println("-------");
 
-        Card hidden = dealer.getHand().getCards().get(0);
+        Card hidden = dealer.getHand().getFirstCard();
         System.out.println("Дилер открывает закрытую карту " + hidden.toString()
                 + " (" + hidden.getBaseValue() + ")");
         printPlayerHand();

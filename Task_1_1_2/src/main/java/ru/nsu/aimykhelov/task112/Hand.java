@@ -1,6 +1,7 @@
 package ru.nsu.aimykhelov.task112;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -19,12 +20,10 @@ public class Hand {
     }
 
     /**
-     * Возвращает список карт в руке.
-     *
-     * @return список карт в руке
+     * Удаляет все карты из руки.
      */
-    public List<Card> getCards() {
-        return cards;
+    public void clear() {
+        cards.clear();
     }
 
     /**
@@ -34,6 +33,37 @@ public class Hand {
      */
     public int size() {
         return cards.size();
+    }
+
+    /**
+     * Возвращает первую (закрытую) карту руки.
+     *
+     * @return первая карта руки
+     * @throws IndexOutOfBoundsException если рука пуста
+     */
+    public Card getFirstCard() {
+        return cards.get(0);
+    }
+
+    /**
+     * Возвращает карту по индексу.
+     *
+     * @param index индекс карты
+     * @return карта по указанному индексу
+     * @throws IndexOutOfBoundsException если индекс вне диапазона
+     */
+    public Card getCard(int index) {
+        return cards.get(index);
+    }
+
+    /**
+     * Возвращает неизменяемое представление карт руки.
+     * Предназначено для тестов и отладки; изменять руку через него нельзя.
+     *
+     * @return неизменяемый список карт
+     */
+    public List<Card> getCardsView() {
+        return Collections.unmodifiableList(cards);
     }
 
     /**

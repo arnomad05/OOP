@@ -39,7 +39,7 @@ public abstract class Participant {
      * Очищает руку перед началом нового раунда.
      */
     public void resetHand() {
-        hand.getCards().clear();
+        hand.clear();
     }
 
     /**
